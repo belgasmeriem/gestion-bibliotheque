@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nouvel Emprunt</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">Ajouter un nouvel emprunt</div>
+        <div class="card-body">
+            <form th:action="@{/emprunts/save}" method="post">
+                <!-- Id (optionnel, caché si auto-généré) -->
+                <input type="hidden" name="id" value="">
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                <!-- Utilisateur -->
+                <div class="mb-3">
+                    <label for="user" class="form-label">Utilisateur</label>
+                    <select class="form-select" id="user" name="userId" required>
+                        <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.nom}">Nom utilisateur</option>
+                    </select>
+                </div>
+
+                <!-- Livre -->
+                <div class="mb-3">
+                    <label for="book" class="form-label">Livre</label>
+                    <select class="form-select" id="book" name="livreId" required>
+                        <option th:each="b : ${livres}" th:value="${b.id}" th:text="${b.titre}">Titre livre</option>
+                    </select>
+                </div>
+
+                <!-- Date emprunt -->
+                <div class="mb-3">
+                    <label for="dateEmprunt" class="form-label">Date emprunt</label>
+                    <input type="date" class="form-control" id="dateEmprunt" name="dateEmprunt" required>
+                </div>
+
+                <!-- Date retour prévue -->
+                <div class="mb-3">
+                    <label for="dateRetourPrevu" class="form-label">Date retour prévue</label>
+                    <input type="date" class="form-control" id="dateRetourPrevu" name="dateRetourPrevu" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+                <a th:href="@{/emprunts/list}" class="btn btn-secondary">Retour</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
